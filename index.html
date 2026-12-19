@@ -1,2075 +1,1460 @@
+
 <!DOCTYPE html>
 <html lang="cs">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#080d18">
 <title>SirTros-city Bank</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-*{
-box-sizing:border-box;
-font-family:Segoe UI,Arial,sans-serif;
+:root {
+  --bg:#080d18;
+  --panel:#111a2b;
+  --panel2:#172238;
+  --border:rgba(255,255,255,.08);
+  --text:#f4f7ff;
+  --muted:#8995aa;
+  --blue:#3985ff;
+  --cyan:#32d5e8;
+  --green:#35d69a;
+  --red:#ff647c;
 }
 
+* { box-sizing:border-box; }
 
-body{
-margin:0;
-background:#050914;
-color:white;
-min-height:100vh;
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(38,105,220,.15),transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
 }
 
+button,input { font:inherit; }
+button { cursor:pointer; }
 
-button{
-
-width:100%;
-padding:16px;
-
-border:0;
-border-radius:18px;
-
-margin-top:12px;
-
-background:linear-gradient(135deg,#006cff,#00c8ff);
-
-color:white;
-
-font-weight:bold;
-
-font-size:16px;
-
+button:focus-visible,input:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
 }
 
+.hidden { display:none!important; }
 
-input{
+/* LOGIN */
 
-width:100%;
-
-padding:16px;
-
-margin-top:12px;
-
-border-radius:18px;
-
-border:1px solid #29405f;
-
-background:#050b16;
-
-color:white;
-
-font-size:16px;
-
+#loginScreen {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
 }
 
-
-
-#login{
-
-height:100vh;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-padding:20px;
-
+.login-card {
+  width:100%;
+  max-width:430px;
+  padding:35px;
+  background:rgba(17,26,43,.94);
+  border:1px solid var(--border);
+  border-radius:28px;
+  box-shadow:0 30px 100px #0008;
+  animation:appear .5s ease;
 }
 
-
-
-.box{
-
-width:400px;
-
-max-width:100%;
-
-background:#101c32;
-
-padding:30px;
-
-border-radius:30px;
-
-border:1px solid #20385d;
-
-box-shadow:0 20px 60px #000;
-
+.logo {
+  width:66px;
+  height:66px;
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#3985ff,#31d5e8);
+  color:white;
+  margin-bottom:25px;
+  box-shadow:0 10px 35px #3985ff44;
 }
 
+.logo svg { width:32px;height:32px; }
 
+h1 { font-size:26px;margin:0 0 9px; }
+.subtitle { color:var(--muted);font-size:14px;line-height:1.6; }
 
-.logo{
+.field { margin-top:22px; }
 
-font-size:80px;
-
-text-align:center;
-
+.field label {
+  display:block;
+  font-size:13px;
+  color:#b6c1d5;
+  margin-bottom:9px;
 }
 
+.input-wrap { position:relative; }
 
-h1{
-
-color:#00c8ff;
-
+.input-wrap svg {
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  width:19px;
 }
 
-
-
-#bank{
-
-display:none;
-
+input {
+  width:100%;
+  padding:15px 15px 15px 46px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#080f1d;
+  color:white;
+  outline:none;
+  transition:.2s;
 }
 
-
-
-.header{
-
-height:70px;
-
-display:flex;
-
-align-items:center;
-
-padding:20px;
-
-background:#081120;
-
-border-bottom:1px solid #20385d;
-
-color:#00c8ff;
-
-font-size:24px;
-
+input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #3985ff20;
 }
 
-
-
-.nav{
-
-display:flex;
-
-gap:10px;
-
-padding:12px;
-
-background:#081120;
-
-overflow-x:auto;
-
+.primary {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(120deg,#2876f5,#27bce8);
+  color:white;
+  font-weight:700;
+  margin-top:24px;
+  transition:.2s;
 }
 
-
-
-.nav button{
-
-min-width:110px;
-
-margin:0;
-
-font-size:14px;
-
+.primary:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.1);
 }
 
+.primary:disabled { opacity:.6;cursor:wait; }
 
-
-.page{
-
-display:none;
-
-padding:15px;
-
+.message {
+  font-size:13px;
+  margin-top:16px;
+  min-height:18px;
+  color:var(--red);
 }
 
-
-
-.page.active{
-
-display:block;
-
+.login-footer {
+  text-align:center;
+  color:#64718a;
+  font-size:11px;
+  margin-top:25px;
 }
 
+/* BANK LAYOUT */
 
+#bankScreen { display:none; }
 
-.card{
-
-background:#101c32;
-
-border:1px solid #20385d;
-
-border-radius:25px;
-
-padding:22px;
-
-margin-bottom:15px;
-
+.sidebar {
+  position:fixed;
+  inset:0 auto 0 0;
+  width:245px;
+  padding:25px 17px;
+  background:#0d1525;
+  border-right:1px solid var(--border);
+  z-index:20;
+  display:flex;
+  flex-direction:column;
 }
 
-
-
-.money{
-
-font-size:42px;
-
-font-weight:bold;
-
-color:#00ff88;
-
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:5px 9px 35px;
+  font-size:17px;
+  font-weight:800;
 }
 
-
-
-#alerts{
-
-position:fixed;
-
-right:15px;
-
-top:15px;
-
-z-index:9999;
-
+.brand .logo {
+  width:42px;height:42px;
+  border-radius:14px;
+  margin:0;
 }
 
+.brand .logo svg { width:23px;height:23px; }
 
-
-.alert{
-
-background:#101c32;
-
-border:1px solid #00c8ff;
-
-padding:15px;
-
-border-radius:18px;
-
-margin-bottom:10px;
-
+.nav-label {
+  color:#64718a;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  padding:10px;
 }
 
-
-
-@media(max-width:600px){
-
-.logo{
-
-font-size:65px;
-
+.nav-button {
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#9ba8bd;
+  padding:13px 14px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  text-align:left;
+  font-size:13px;
+  font-weight:600;
+  margin:3px 0;
+  transition:.2s;
 }
 
+.nav-button svg { width:19px;height:19px; }
 
-.money{
-
-font-size:34px;
-
+.nav-button:hover {
+  background:#ffffff0b;
+  color:white;
 }
 
-
-.card{
-
-padding:18px;
-
+.nav-button.active {
+  background:linear-gradient(100deg,#3985ff2c,#32d5e810);
+  color:#68b5ff;
+  box-shadow:inset 3px 0 #3985ff;
 }
 
+.sidebar-bottom {
+  margin-top:auto;
+  padding-top:20px;
+  border-top:1px solid var(--border);
 }
 
+.main {
+  margin-left:245px;
+  min-height:100vh;
+}
 
+.topbar {
+  height:75px;
+  padding:0 35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#0b1322cc;
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.top-title { font-weight:700;font-size:15px; }
+
+.top-user {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#b5c1d4;
+  font-size:13px;
+}
+
+.avatar {
+  width:38px;height:38px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#2876f5,#32d5e8);
+  color:white;
+  font-weight:800;
+}
+
+.content {
+  max-width:1200px;
+  margin:auto;
+  padding:35px;
+}
+
+.page { display:none;animation:appear .3s ease; }
+.page.active { display:block; }
+
+.page-heading {
+  margin-bottom:25px;
+}
+
+.page-heading h1 { font-size:25px; }
+.page-heading p { color:var(--muted);font-size:13px; }
+
+/* CARDS */
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.card {
+  background:linear-gradient(145deg,#141f33,#101929);
+  border:1px solid var(--border);
+  border-radius:21px;
+  padding:24px;
+  margin-bottom:18px;
+  min-width:0;
+}
+
+.balance-card {
+  background:
+    radial-gradient(circle at 90% 10%,#ffffff20,transparent 35%),
+    linear-gradient(120deg,#1765d6,#1d9fc6);
+  border:0;
+  min-height:205px;
+  position:relative;
+  overflow:hidden;
+}
+
+.balance-card:after {
+  content:"";
+  position:absolute;
+  width:220px;height:220px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  right:-80px;bottom:-120px;
+}
+
+.balance-label {
+  color:#ffffffbd;
+  font-size:13px;
+}
+
+.balance {
+  font-size:clamp(30px,5vw,43px);
+  font-weight:800;
+  letter-spacing:-1.5px;
+  margin-top:16px;
+}
+
+.balance-small {
+  font-size:12px;
+  color:#ffffffb8;
+  margin-top:12px;
+}
+
+.card-title {
+  font-size:15px;
+  font-weight:700;
+  margin:0 0 20px;
+}
+
+.stat {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.stat-icon {
+  width:46px;height:46px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:#3985ff20;
+  color:#65aaff;
+}
+
+.stat-icon svg { width:21px; }
+
+.stat-value { font-size:20px;font-weight:800; }
+.stat-label { color:var(--muted);font-size:12px;margin-top:5px; }
+
+.action-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.action {
+  background:#ffffff08;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:16px;
+  padding:20px 10px;
+  text-align:center;
+  transition:.2s;
+}
+
+.action:hover {
+  background:#3985ff20;
+  border-color:#3985ff66;
+  transform:translateY(-3px);
+}
+
+.action svg {
+  display:block;
+  margin:0 auto 11px;
+  color:#62aaff;
+  width:23px;
+}
+
+.action span { font-size:12px;font-weight:600; }
+
+/* FORMS */
+
+.form-input {
+  margin-top:9px;
+  margin-bottom:18px;
+}
+
+.form-input label {
+  display:block;
+  color:#aab7ca;
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.form-input input { padding:15px; }
+
+.secondary {
+  width:100%;
+  padding:14px;
+  background:#ffffff0b;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.secondary:hover { background:#ffffff17; }
+
+.danger {
+  color:#ff8090;
+  border-color:#ff647c40;
+}
+
+.confirm {
+  border:1px solid #3985ff55;
+  background:#3985ff0c;
+  border-radius:16px;
+  padding:20px;
+  margin-top:20px;
+}
+
+.confirm p { color:#b4c0d3;font-size:13px;line-height:1.7; }
+
+.transaction {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.transaction:last-child { border:0; }
+
+.transaction-icon {
+  width:42px;height:42px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:#35d69a18;
+  color:var(--green);
+}
+
+.transaction-icon.out {
+  background:#ff647c18;
+  color:var(--red);
+}
+
+.transaction-info { flex:1;min-width:0; }
+.transaction-name { font-size:13px;font-weight:700; }
+.transaction-date { color:var(--muted);font-size:11px;margin-top:5px; }
+.transaction-amount { font-size:13px;font-weight:800;white-space:nowrap; }
+.positive { color:var(--green); }
+.negative { color:var(--red); }
+
+.empty {
+  color:var(--muted);
+  text-align:center;
+  padding:35px 10px;
+  font-size:13px;
+}
+
+#qrReader {
+  width:100%;
+  max-width:400px;
+  margin:20px auto;
+  overflow:hidden;
+  border-radius:14px;
+}
+
+#qrReader video { border-radius:14px; }
+
+.notice {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+/* ALERTS */
+
+#alerts {
+  position:fixed;
+  right:20px;
+  top:90px;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:min(350px,calc(100% - 40px));
+}
+
+.toast {
+  background:#17243a;
+  border:1px solid var(--border);
+  border-left:3px solid var(--blue);
+  border-radius:13px;
+  padding:15px;
+  font-size:13px;
+  box-shadow:0 12px 35px #0006;
+  animation:slide .3s ease;
+}
+
+.toast.error { border-left-color:var(--red); }
+.toast.success { border-left-color:var(--green); }
+
+.mobile-menu { display:none; }
+
+@keyframes appear {
+  from { opacity:0;transform:translateY(9px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+@keyframes slide {
+  from { opacity:0;transform:translateX(15px); }
+  to { opacity:1;transform:translateX(0); }
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .sidebar {
+    width:100%;
+    height:68px;
+    inset:auto 0 0 0;
+    padding:5px 8px;
+    border-right:0;
+    border-top:1px solid var(--border);
+    flex-direction:row;
+    justify-content:space-around;
+    background:#0d1525f5;
+    backdrop-filter:blur(20px);
+  }
+
+  .brand,.nav-label,.sidebar-bottom { display:none; }
+
+  .nav-button {
+    width:auto;
+    min-width:0;
+    flex:1;
+    flex-direction:column;
+    justify-content:center;
+    gap:4px;
+    padding:7px 2px;
+    margin:0;
+    font-size:9px;
+    text-align:center;
+  }
+
+  .nav-button svg { width:20px;height:20px; }
+
+  .nav-button.active { box-shadow:inset 0 3px #3985ff; }
+
+  .main { margin-left:0;padding-bottom:75px; }
+
+  .topbar { height:65px;padding:0 18px; }
+
+  .content { padding:23px 17px; }
+
+  .grid { grid-template-columns:1fr; }
+
+  .balance { font-size:35px; }
+
+  .action-grid { gap:8px; }
+
+  .action { padding:16px 5px; }
+
+  .action span { font-size:10px; }
+}
+
+@media(max-width:430px) {
+  .login-card { padding:25px; }
+  .content { padding:20px 13px; }
+  .card { padding:19px; }
+  .top-user { font-size:11px; }
+}
 </style>
-
 </head>
-
 
 <body>
 
-
 <div id="alerts"></div>
 
+<!-- LOGIN -->
 
+<section id="loginScreen">
+  <div class="login-card">
+    <div class="logo"><i data-lucide="landmark"></i></div>
+    <h1>SirTros-city Bank</h1>
+    <p class="subtitle">Vítej ve své digitální bance.<br>Přihlas se ke svému účtu.</p>
 
-<div id="login">
+    <form id="loginForm">
+      <div class="field">
+        <label for="name">Jméno klienta</label>
+        <div class="input-wrap">
+          <i data-lucide="user"></i>
+          <input id="name" autocomplete="username" placeholder="Napiš jméno" required>
+        </div>
+      </div>
 
+      <div class="field">
+        <label for="pin">Bezpečnostní PIN</label>
+        <div class="input-wrap">
+          <i data-lucide="lock"></i>
+          <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Zadej svůj PIN" required>
+        </div>
+      </div>
 
-<div class="box">
+      <button class="primary" id="loginButton" type="submit">
+        Přihlásit se <i data-lucide="arrow-right" style="width:17px;vertical-align:middle"></i>
+      </button>
+    </form>
 
+    <div id="loginMsg" class="message" role="status"></div>
+    <div class="login-footer">SIRTROS-CITY BANK · DIGITÁLNÍ BANKOVNICTVÍ</div>
+  </div>
+</section>
 
-<div class="logo">
-🏦
+<!-- BANK -->
+
+<div id="bankScreen">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><i data-lucide="landmark"></i></div>
+      <span>SirTros-city<br><span style="color:#6e829f;font-size:11px">BANK</span></span>
+    </div>
+
+    <div class="nav-label">HLAVNÍ MENU</div>
+
+    <button class="nav-button active" data-page="home">
+      <i data-lucide="layout-dashboard"></i> Přehled
+    </button>
+
+    <button class="nav-button" data-page="send">
+      <i data-lucide="send"></i> Platba
+    </button>
+
+    <button class="nav-button" data-page="qr">
+      <i data-lucide="qr-code"></i> QR platba
+    </button>
+
+    <button class="nav-button" data-page="history">
+      <i data-lucide="history"></i> Historie
+    </button>
+
+    <div class="sidebar-bottom">
+      <button class="nav-button" data-page="profile">
+        <i data-lucide="user-round"></i> Můj účet
+      </button>
+      <button class="nav-button" id="logoutButton">
+        <i data-lucide="log-out"></i> Odhlásit
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-title" id="topTitle">Přehled účtu</div>
+      <div class="top-user">
+        <span id="topName">Klient</span>
+        <div class="avatar" id="avatar">K</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- HOME -->
+
+      <section id="home" class="page active">
+        <div class="page-heading">
+          <h1>Ahoj, <span id="welcomeName">kliente</span> 👋</h1>
+          <p>Tady máš přehled svého bankovního účtu.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card balance-card">
+            <div class="balance-label">Celkový zůstatek</div>
+            <div class="balance" id="balance">0 Kč</div>
+            <div class="balance-small">Tvůj aktuální disponibilní zůstatek</div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Informace o účtu</h3>
+            <div class="stat">
+              <div class="stat-icon"><i data-lucide="wallet"></i></div>
+              <div>
+                <div class="stat-value" id="accountNumber">—</div>
+                <div class="stat-label">Číslo účtu</div>
+              </div>
+            </div>
+            <div class="stat" style="margin-top:22px">
+              <div class="stat-icon"><i data-lucide="shield-check"></i></div>
+              <div>
+                <div class="stat-value" style="font-size:15px">Aktivní</div>
+                <div class="stat-label">Stav účtu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Rychlé akce</h3>
+          <div class="action-grid">
+            <button class="action" onclick="openPage('send')">
+              <i data-lucide="send"></i><span>Poslat peníze</span>
+            </button>
+            <button class="action" onclick="openPage('qr')">
+              <i data-lucide="qr-code"></i><span>QR platba</span>
+            </button>
+            <button class="action" onclick="openPage('history')">
+              <i data-lucide="history"></i><span>Historie</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Poslední pohyby</h3>
+          <div id="recentHistory" class="empty">Zatím žádné pohyby.</div>
+        </div>
+      </section>
+
+      <!-- SEND -->
+
+      <section id="send" class="page">
+        <div class="page-heading">
+          <h1>Odeslat platbu</h1>
+          <p>Pošli peníze jinému klientovi SirTros-city Bank.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Nová platba</h3>
+
+          <div class="form-input">
+            <label for="receiverName">Jméno příjemce</label>
+            <input id="receiverName" placeholder="Napiš jméno">
+          </div>
+
+          <div class="form-input">
+            <label for="sendAmount">Částka v Kč</label>
+            <input id="sendAmount" type="number" min="1" step="1" placeholder="Například 500">
+          </div>
+
+          <button class="primary" id="prepareSendButton" type="button">
+            Pokračovat <i data-lucide="arrow-right" style="width:17px;vertical-align:middle"></i>
+          </button>
+
+          <div id="sendMsg" class="message"></div>
+
+          <div id="sendConfirm" class="confirm hidden">
+            <h3>Potvrzení platby</h3>
+            <p id="sendInfo"></p>
+            <div class="form-input">
+              <label for="sendPin">Potvrď svůj PIN</label>
+              <input id="sendPin" type="password" inputmode="numeric" placeholder="Tvůj PIN">
+            </div>
+            <button class="primary" id="finishSendButton" type="button">Potvrdit a odeslat</button>
+            <button class="secondary" id="cancelSendButton" type="button" style="margin-top:10px">Zrušit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- QR -->
+
+      <section id="qr" class="page">
+        <div class="page-heading">
+          <h1>QR platba</h1>
+          <p>Naskenuj platební QR kód.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Čtečka QR kódů</h3>
+          <div id="qrReader"></div>
+          <p id="qrMsg" class="notice">Pro použití QR čtečky povol přístup ke kameře.</p>
+        </div>
+
+        <div id="qrConfirm" class="card hidden">
+          <h3 class="card-title">Potvrzení QR platby</h3>
+          <p id="qrInfo"></p>
+          <div class="form-input">
+            <label for="qrPin">Tvůj PIN</label>
+            <input id="qrPin" type="password" inputmode="numeric" placeholder="Zadej PIN">
+          </div>
+          <button class="primary" id="finishQRButton" type="button">Zaplatit</button>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+
+      <section id="history" class="page">
+        <div class="page-heading">
+          <h1>Historie plateb</h1>
+          <p>Všechny pohyby na tvém účtu.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Transakce</h3>
+          <div id="historyList" class="empty">Načítání...</div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+
+      <section id="profile" class="page">
+        <div class="page-heading">
+          <h1>Můj účet</h1>
+          <p>Informace o tvém bankovním profilu.</p>
+        </div>
+
+        <div class="card">
+          <div class="stat">
+            <div class="avatar" id="profileAvatar">K</div>
+            <div>
+              <div class="stat-value" id="profileName">—</div>
+              <div class="stat-label">Klient SirTros-city Bank</div>
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+
+          <p class="subtitle">Číslo účtu</p>
+          <h3 id="profileAccount">—</h3>
+
+          <p class="subtitle" style="margin-top:25px">Stav účtu</p>
+          <h3 style="color:var(--green)">Aktivní</h3>
+
+          <button class="secondary danger" id="profileLogoutButton" style="margin-top:30px">
+            <i data-lucide="log-out" style="width:17px;vertical-align:middle"></i>
+            Odhlásit se
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
 </div>
-
-
-<h1>
-SirTros-city Bank
-</h1>
-
-
-<p>
-Přihlášení klienta
-</p>
-
-
-
-<input id="name" placeholder="👤 Jméno">
-
-
-<input id="pin" type="password" placeholder="🔐 PIN">
-
-
-
-<button onclick="login()">
-Přihlásit
-</button>
-
-
-<p id="loginMsg"></p>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<div id="bank">
-
-
-<div class="header">
-🏦 SirTros-city Bank
-</div>
-
-
-
-<div class="nav">
-
-
-<button onclick="openPage('home')">
-🏠 Domů
-</button>
-
-
-<button onclick="openPage('send')">
-💸 Poslat
-</button>
-
-
-<button onclick="openPage('qr')">
-📷 QR
-</button>
-
-
-<button onclick="openPage('history')">
-📜 Historie
-</button>
-
-
-<button onclick="openPage('profile')">
-👤 Profil
-</button>
-
-
-</div>
-
-
-
-
-
-<div id="home" class="page active">
-
-
-<div class="card">
-
-
-<h1>
-Vítej 👋
-</h1>
-
-
-<h2 id="userName">
--
-</h2>
-
-
-<h2>
-💰 Zůstatek
-</h2>
-
-
-<div id="balance" class="money">
-0 Kč
-</div>
-
-
-</div>
-
-
-</div>
-
-<!-- PROFIL -->
-
-<div id="profile" class="page">
-
-
-<div class="card">
-
-
-<h1>
-👤 Profil
-</h1>
-
-
-<p>
-Jméno:
-<b id="profileName">
--
-</b>
-</p>
-
-
-<p>
-Účet:
-<b id="profileAccount">
--
-</b>
-</p>
-
-
-
-<button onclick="logout()">
-🚪 Odhlásit
-</button>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
 
 <script>
+"use strict";
 
+/* SUPABASE */
 
-const supabaseClient = supabase.createClient(
-
-
-"https://knpkaoddloxtzdtzwjle.supabase.co",
-
-
-"sb_publishable_6_Qh3KpwhahrywU2o2irDg_ffK-MP3z"
-
-
+const supabaseClient = window.supabase.createClient(
+  "https://knpkaoddloxtzdtzwjle.supabase.co",
+  "sb_publishable_6_Qh3KpwhahrywU2o2irDg_ffK-MP3z"
 );
 
+let currentClient = null;
+let sendReceiver = null;
+let sendAmount = 0;
+let qrReceiver = null;
+let qrAmount = 0;
+let qrScanner = null;
+let qrRunning = false;
+let refreshTimer = null;
+let paymentBusy = false;
 
+const $ = id => document.getElementById(id);
 
-
-
-let currentClient=null;
-
-
-
-
-
-
-
-function stcbAlert(text){
-
-
-let box=document.createElement("div");
-
-
-box.className="alert";
-
-
-box.innerHTML=text;
-
-
-
-document.getElementById("alerts")
-.appendChild(box);
-
-
-
-setTimeout(()=>{
-
-
-box.remove();
-
-
-},3000);
-
-
-
+function money(value) {
+  return Number(value || 0).toLocaleString("cs-CZ") + " Kč";
 }
 
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
+function toast(message, type = "") {
+  const box = document.createElement("div");
+  box.className = "toast " + type;
+  box.textContent = message;
+  $("alerts").appendChild(box);
+  setTimeout(() => box.remove(), 3500);
+}
 
+function setMessage(id, message) {
+  $(id).textContent = message;
+}
 
+/* LOGIN */
 
-
-
-function openPage(id){
-
-
-document.querySelectorAll(".page")
-
-.forEach(p=>{
-
-
-p.classList.remove("active");
-
-
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  await login();
 });
 
+async function login() {
+  const name = $("name").value.trim();
+  const pin = $("pin").value.trim();
+  const button = $("loginButton");
 
+  setMessage("loginMsg", "");
 
-let page=document.getElementById(id);
+  if (!name || !pin) {
+    setMessage("loginMsg", "Vyplň jméno a PIN.");
+    return;
+  }
 
+  button.disabled = true;
+  button.textContent = "Ověřuji přihlášení...";
 
-if(page){
+  try {
+    const { data, error } = await supabaseClient
+      .from("clients")
+      .select("*")
+      .ilike("name", name)
+      .eq("pin", pin)
+      .maybeSingle();
 
-page.classList.add("active");
+    if (error) {
+      console.error("Login error:", error);
+      setMessage("loginMsg", "Chyba databáze: " + error.message);
+      return;
+    }
 
+    if (!data) {
+      setMessage("loginMsg", "Nesprávné jméno nebo PIN.");
+      return;
+    }
+
+    currentClient = data;
+    showBank();
+
+  } catch (error) {
+    console.error(error);
+    setMessage("loginMsg", "Nepodařilo se připojit k bance.");
+  } finally {
+    button.disabled = false;
+    button.innerHTML = 'Přihlásit se <i data-lucide="arrow-right" style="width:17px;vertical-align:middle"></i>';
+    refreshIcons();
+  }
 }
 
+function showBank() {
+  $("loginScreen").style.display = "none";
+  $("bankScreen").style.display = "block";
 
+  updateAccount();
+  openPage("home");
+
+  clearInterval(refreshTimer);
+  refreshTimer = setInterval(refreshAccount, 10000);
 }
 
+/* ACCOUNT */
 
+function updateAccount() {
+  if (!currentClient) return;
 
+  const name = currentClient.name || "Klient";
+  const firstLetter = name.charAt(0).toUpperCase();
+  const account = currentClient.account || ("STCB-" + currentClient.id);
 
+  $("balance").textContent = money(currentClient.money);
+  $("welcomeName").textContent = name;
+  $("topName").textContent = name;
+  $("avatar").textContent = firstLetter;
+  $("profileAvatar").textContent = firstLetter;
+  $("profileName").textContent = name;
+  $("accountNumber").textContent = account;
+  $("profileAccount").textContent = account;
 
-
-
-
-async function login(){
-
-
-
-let name=document
-
-.getElementById("name")
-
-.value
-
-.trim();
-
-
-
-let pin=document
-
-.getElementById("pin")
-
-.value
-
-.trim();
-
-
-
-let msg=document
-
-.getElementById("loginMsg");
-
-
-
-
-
-
-if(!name || !pin){
-
-
-msg.innerHTML="❌ Vyplň jméno a PIN";
-
-
-return;
-
-
+  loadHistory();
 }
 
+async function refreshAccount() {
+  if (!currentClient || paymentBusy) return;
 
+  const { data, error } = await supabaseClient
+    .from("clients")
+    .select("*")
+    .eq("id", currentClient.id)
+    .maybeSingle();
 
-
-
-
-
-
-const {data,error}=await supabaseClient
-
-.from("clients")
-
-.select("*")
-
-.ilike("name",name)
-
-.eq("pin",pin)
-
-.maybeSingle();
-
-
-
-
-
-
-console.log("LOGIN:",data,error);
-
-
-
-
-
-
-
-
-if(error || !data){
-
-
-msg.innerHTML="❌ Špatné jméno nebo PIN";
-
-
-return;
-
-
+  if (!error && data) {
+    currentClient = data;
+    updateAccount();
+  }
 }
 
+/* NAVIGATION */
 
+const pageTitles = {
+  home:"Přehled účtu",
+  send:"Odeslat platbu",
+  qr:"QR platba",
+  history:"Historie plateb",
+  profile:"Můj účet"
+};
 
+document.querySelectorAll(".nav-button[data-page]").forEach(button => {
+  button.addEventListener("click", () => openPage(button.dataset.page));
+});
 
+function openPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
+  document.querySelectorAll(".nav-button[data-page]").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === id);
+  });
 
+  const page = $(id);
+  if (!page) return;
 
-currentClient=data;
+  page.classList.add("active");
+  $("topTitle").textContent = pageTitles[id] || "SirTros-city Bank";
 
+  if (id === "qr") startQR();
+  else stopQR();
 
-
-
-
-
-
-document.getElementById("login")
-
-.style.display="none";
-
-
-
-document.getElementById("bank")
-
-.style.display="block";
-
-
-
-
-
-updateAccount();
-
-
-
+  if (id === "history") loadHistory();
 }
 
+/* LOGOUT */
 
+$("logoutButton").addEventListener("click", logout);
+$("profileLogoutButton").addEventListener("click", logout);
 
+async function logout() {
+  stopQR();
+  clearInterval(refreshTimer);
 
+  currentClient = null;
+  sendReceiver = null;
+  qrReceiver = null;
 
+  $("bankScreen").style.display = "none";
+  $("loginScreen").style.display = "flex";
 
+  $("name").value = "";
+  $("pin").value = "";
+  $("sendPin").value = "";
+  $("qrPin").value = "";
 
+  $("sendConfirm").classList.add("hidden");
+  $("qrConfirm").classList.add("hidden");
 
-
-function updateAccount(){
-
-
-
-if(!currentClient)return;
-
-
-
-
-
-
-
-document.getElementById("userName")
-
-.innerHTML=currentClient.name;
-
-
-
-
-
-
-
-
-document.getElementById("balance")
-
-.innerHTML=
-
-Number(currentClient.money || 0)
-
-.toLocaleString("cs-CZ")+" Kč";
-
-
-
-
-
-
-
-
-document.getElementById("profileName")
-
-.innerHTML=currentClient.name;
-
-
-
-
-
-
-
-
-document.getElementById("profileAccount")
-
-.innerHTML=
-
-currentClient.account ||
-
-"STCB-"+currentClient.id;
-
-
-
+  setMessage("loginMsg", "");
 }
 
+/* SEND PAYMENT */
 
+$("prepareSendButton").addEventListener("click", prepareSend);
+$("finishSendButton").addEventListener("click", finishSend);
 
+$("cancelSendButton").addEventListener("click", () => {
+  sendReceiver = null;
+  sendAmount = 0;
+  $("sendConfirm").classList.add("hidden");
+  $("sendPin").value = "";
+});
 
+async function prepareSend() {
+  if (!currentClient) return;
 
+  const name = $("receiverName").value.trim();
+  const amount = Number($("sendAmount").value);
 
+  setMessage("sendMsg", "");
+  $("sendConfirm").classList.add("hidden");
 
+  if (!name || !Number.isSafeInteger(amount) || amount <= 0) {
+    setMessage("sendMsg", "Zadej příjemce a platnou částku.");
+    return;
+  }
 
+  if (amount > Number(currentClient.money || 0)) {
+    setMessage("sendMsg", "Na účtu nemáš dostatek peněz.");
+    return;
+  }
 
-function logout(){
+  const { data, error } = await supabaseClient
+    .from("clients")
+    .select("*")
+    .ilike("name", name)
+    .maybeSingle();
 
+  if (error) {
+    setMessage("sendMsg", "Chyba při hledání příjemce.");
+    console.error(error);
+    return;
+  }
 
+  if (!data) {
+    setMessage("sendMsg", "Tento klient neexistuje.");
+    return;
+  }
 
-currentClient=null;
+  if (String(data.id) === String(currentClient.id)) {
+    setMessage("sendMsg", "Nemůžeš poslat peníze sám sobě.");
+    return;
+  }
 
+  sendReceiver = data;
+  sendAmount = amount;
 
+  $("sendInfo").textContent =
+    "Příjemce: " + data.name + " | Částka: " + money(amount);
 
-
-
-document.getElementById("bank")
-
-.style.display="none";
-
-
-
-document.getElementById("login")
-
-.style.display="flex";
-
-
-
-document.getElementById("name").value="";
-
-document.getElementById("pin").value="";
-
-
-
+  $("sendConfirm").classList.remove("hidden");
 }
 
+async function finishSend() {
+  if (paymentBusy || !currentClient || !sendReceiver) return;
 
+  const pin = $("sendPin").value.trim();
 
+  if (String(pin) !== String(currentClient.pin)) {
+    toast("Nesprávný PIN.", "error");
+    return;
+  }
+
+  if (sendAmount <= 0 ||
+      sendAmount > Number(currentClient.money || 0)) {
+    toast("Platbu nelze provést.", "error");
+    return;
+  }
+
+  paymentBusy = true;
+
+  try {
+    const success = await transferMoney(
+      sendReceiver,
+      sendAmount,
+      "Odesláno"
+    );
+
+    if (!success) return;
+
+    toast("Platba byla odeslána.", "success");
+
+    $("sendConfirm").classList.add("hidden");
+    $("sendPin").value = "";
+    $("receiverName").value = "";
+    $("sendAmount").value = "";
+
+    sendReceiver = null;
+    sendAmount = 0;
+
+    await refreshAccount();
+
+  } finally {
+    paymentBusy = false;
+  }
+}
+
+/* TRANSFER */
+
+async function transferMoney(receiver, amount, label) {
+  const date = new Date().toLocaleString("cs-CZ");
+
+  const senderNewMoney = Number(currentClient.money || 0) - amount;
+  const receiverNewMoney = Number(receiver.money || 0) + amount;
+
+  const senderHistory = Array.isArray(currentClient.history)
+    ? [...currentClient.history] : [];
+
+  const receiverHistory = Array.isArray(receiver.history)
+    ? [...receiver.history] : [];
+
+  senderHistory.push({
+    text: "📤 " + label + " " + money(amount) + " uživateli " + receiver.name,
+    date
+  });
+
+  receiverHistory.push({
+    text: "📥 Přijato " + money(amount) + " od " + currentClient.name,
+    date
+  });
+
+  // Zachování původní databázové struktury.
+  // Pro skutečné bankovní použití je nutná atomická serverová transakce.
+
+  const { error: senderError } = await supabaseClient
+    .from("clients")
+    .update({
+      money: senderNewMoney,
+      history: senderHistory
+    })
+    .eq("id", currentClient.id);
+
+  if (senderError) {
+    console.error(senderError);
+    toast("Nepodařilo se odečíst platbu.", "error");
+    return false;
+  }
+
+  const { error: receiverError } = await supabaseClient
+    .from("clients")
+    .update({
+      money: receiverNewMoney,
+      history: receiverHistory
+    })
+    .eq("id", receiver.id);
+
+  if (receiverError) {
+    console.error(receiverError);
+    toast("Platba nebyla dokončena. Kontaktuj správce.", "error");
+    return false;
+  }
+
+  const { error: transferError } = await supabaseClient
+    .from("transfers")
+    .insert({
+      sender: currentClient.name,
+      receiver: receiver.name,
+      amount,
+      date
+    });
+
+  if (transferError) {
+    console.error(transferError);
+    toast("Platba proběhla, ale historie převodu se neuložila.", "error");
+  }
+
+  currentClient.money = senderNewMoney;
+  currentClient.history = senderHistory;
+
+  return true;
+}
+
+/* QR SCANNER */
+
+async function startQR() {
+  if (qrRunning || !currentClient) return;
+
+  try {
+    if (!window.Html5Qrcode) {
+      $("qrMsg").textContent = "QR čtečka se nepodařila načíst.";
+      return;
+    }
+
+    qrScanner = new Html5Qrcode("qrReader");
+
+    await qrScanner.start(
+      { facingMode:"environment" },
+      { fps:10, qrbox:{width:230,height:230} },
+      text => readQR(text),
+      () => {}
+    );
+
+    qrRunning = true;
+    $("qrMsg").textContent = "Kamera je připravena. Namiř ji na QR kód.";
+
+  } catch (error) {
+    console.error(error);
+    $("qrMsg").textContent =
+      "Kamera není dostupná. Zkontroluj její oprávnění a HTTPS připojení.";
+  }
+}
+
+async function stopQR() {
+  if (!qrScanner || !qrRunning) return;
+
+  try {
+    await qrScanner.stop();
+    qrScanner.clear();
+  } catch (error) {
+    console.warn(error);
+  }
+
+  qrRunning = false;
+  qrScanner = null;
+}
+
+async function readQR(text) {
+  if (!currentClient || qrReceiver) return;
+
+  const parts = text.trim().split("-");
+
+  if (parts.length !== 2) {
+    toast("Neplatný QR kód.", "error");
+    return;
+  }
+
+  const amount = Number(parts[0]);
+  const name = parts[1].trim();
+
+  if (!Number.isSafeInteger(amount) || amount <= 0 || !name) {
+    toast("Neplatná částka nebo příjemce.", "error");
+    return;
+  }
+
+  if (amount > Number(currentClient.money || 0)) {
+    toast("Nemáš dostatek peněz.", "error");
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("clients")
+    .select("*")
+    .ilike("name", name)
+    .maybeSingle();
+
+  if (error || !data) {
+    toast("Příjemce nebyl nalezen.", "error");
+    return;
+  }
+
+  if (String(data.id) === String(currentClient.id)) {
+    toast("Nemůžeš platit sám sobě.", "error");
+    return;
+  }
+
+  qrReceiver = data;
+  qrAmount = amount;
+
+  $("qrInfo").textContent =
+    "Příjemce: " + data.name + " | Částka: " + money(amount);
+
+  $("qrConfirm").classList.remove("hidden");
+
+  await stopQR();
+  toast("QR platba načtena.", "success");
+}
+
+$("finishQRButton").addEventListener("click", finishQR);
+
+async function finishQR() {
+  if (paymentBusy || !currentClient || !qrReceiver) return;
+
+  if (String($("qrPin").value.trim()) !== String(currentClient.pin)) {
+    toast("Nesprávný PIN.", "error");
+    return;
+  }
+
+  if (qrAmount > Number(currentClient.money || 0)) {
+    toast("Nemáš dostatek peněz.", "error");
+    return;
+  }
+
+  paymentBusy = true;
+
+  try {
+    const success = await transferMoney(
+      qrReceiver,
+      qrAmount,
+      "QR platba"
+    );
+
+    if (!success) return;
+
+    toast("QR platba odeslána.", "success");
+
+    qrReceiver = null;
+    qrAmount = 0;
+
+    $("qrPin").value = "";
+    $("qrConfirm").classList.add("hidden");
+
+    await refreshAccount();
+
+  } finally {
+    paymentBusy = false;
+  }
+}
+
+/* HISTORY */
+
+function createTransaction(item) {
+  const text = String(item.text || "");
+  const outgoing = text.includes("Odesláno") ||
+                   text.includes("QR platba");
+
+  const row = document.createElement("div");
+  row.className = "transaction";
+
+  const icon = document.createElement("div");
+  icon.className = "transaction-icon" + (outgoing ? " out" : "");
+  icon.innerHTML = outgoing
+    ? '<i data-lucide="arrow-up-right"></i>'
+    : '<i data-lucide="arrow-down-left"></i>';
+
+  const info = document.createElement("div");
+  info.className = "transaction-info";
+
+  const title = document.createElement("div");
+  title.className = "transaction-name";
+  title.textContent = text;
+
+  const date = document.createElement("div");
+  date.className = "transaction-date";
+  date.textContent = item.date || "";
+
+  info.append(title, date);
+  row.append(icon, info);
+
+  return row;
+}
+
+function renderHistory(container, items) {
+  container.replaceChildren();
+
+  if (!items.length) {
+    container.className = "empty";
+    container.textContent = "Zatím žádné pohyby.";
+    return;
+  }
+
+  container.className = "";
+
+  items.slice().reverse().forEach(item => {
+    container.appendChild(createTransaction(item));
+  });
+
+  refreshIcons();
+}
+
+function loadHistory() {
+  if (!currentClient) return;
+
+  const history = Array.isArray(currentClient.history)
+    ? currentClient.history : [];
+
+  renderHistory($("historyList"), history);
+  renderHistory($("recentHistory"), history.slice(-4));
+}
+
+/* ICONS */
+
+function refreshIcons() {
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+}
+
+refreshIcons();
 </script>
-
-<!-- POSÍLÁNÍ PENĚZ -->
-
-<div id="send" class="page">
-
-
-<div class="card">
-
-
-<h1>
-💸 Poslat peníze
-</h1>
-
-
-
-<input id="receiverName"
-placeholder="👤 Jméno příjemce">
-
-
-
-<input id="sendAmount"
-type="number"
-placeholder="💰 Částka Kč">
-
-
-
-<button onclick="prepareSend()">
-🔎 Pokračovat
-</button>
-
-
-
-<p id="sendMsg"></p>
-
-
-</div>
-
-
-
-
-
-<div id="sendConfirm" class="card" style="display:none;">
-
-
-<h2>
-🔐 Potvrzení platby
-</h2>
-
-
-<p id="sendInfo"></p>
-
-
-
-<input id="sendPin"
-type="password"
-placeholder="🔐 Tvůj PIN">
-
-
-
-<button onclick="finishSend()">
-✅ Odeslat
-</button>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-
-<script>
-
-
-let sendReceiver=null;
-
-let sendAmount=0;
-
-
-
-
-
-
-
-async function prepareSend(){
-
-
-
-let name=document
-
-.getElementById("receiverName")
-
-.value
-
-.trim();
-
-
-
-let amount=Number(
-
-document.getElementById("sendAmount")
-
-.value
-
-);
-
-
-
-
-let msg=document
-
-.getElementById("sendMsg");
-
-
-
-
-
-
-if(!name || amount<=0){
-
-
-msg.innerHTML="❌ Vyplň jméno a částku";
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-if(Number(currentClient.money)<amount){
-
-
-msg.innerHTML="❌ Nemáš dost peněz";
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-const {data,error}=await supabaseClient
-
-.from("clients")
-
-.select("*")
-
-.ilike("name",name)
-
-.maybeSingle();
-
-
-
-
-
-
-
-console.log("Příjemce:",data,error);
-
-
-
-
-
-
-
-if(error || !data){
-
-
-msg.innerHTML="❌ Uživatel neexistuje";
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-if(data.id===currentClient.id){
-
-
-msg.innerHTML="❌ Nemůžeš poslat sám sobě";
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-sendReceiver=data;
-
-sendAmount=amount;
-
-
-
-
-
-
-
-document.getElementById("sendInfo")
-
-.innerHTML=
-
-`
-
-👤 Komu:
-<b>${data.name}</b>
-
-<br><br>
-
-💰 Částka:
-<b>${amount.toLocaleString("cs-CZ")} Kč</b>
-
-`;
-
-
-
-
-
-
-document.getElementById("sendConfirm")
-
-.style.display="block";
-
-
-
-}
-
-
-
-
-
-
-
-
-
-async function finishSend(){
-
-
-
-let pin=document
-
-.getElementById("sendPin")
-
-.value
-
-.trim();
-
-
-
-
-
-
-
-if(pin!==currentClient.pin){
-
-
-stcbAlert("❌ Špatný PIN");
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-let date=new Date()
-
-.toLocaleString("cs-CZ");
-
-
-
-
-
-
-
-currentClient.money=
-
-Number(currentClient.money)-sendAmount;
-
-
-
-sendReceiver.money=
-
-Number(sendReceiver.money)+sendAmount;
-
-
-
-
-
-
-
-currentClient.history=currentClient.history || [];
-
-sendReceiver.history=sendReceiver.history || [];
-
-
-
-
-
-
-
-
-currentClient.history.push({
-
-text:
-
-"📤 Odesláno "+
-
-sendAmount.toLocaleString("cs-CZ")
-
-+" Kč uživateli "+sendReceiver.name,
-
-date:date
-
-});
-
-
-
-
-
-
-
-
-sendReceiver.history.push({
-
-text:
-
-"📥 Přijato "+
-
-sendAmount.toLocaleString("cs-CZ")
-
-+" Kč od "+currentClient.name,
-
-date:date
-
-});
-
-
-
-
-
-
-
-
-await supabaseClient
-
-.from("clients")
-
-.update({
-
-money:currentClient.money,
-
-history:currentClient.history
-
-})
-
-.eq("id",currentClient.id);
-
-
-
-
-
-
-
-
-await supabaseClient
-
-.from("clients")
-
-.update({
-
-money:sendReceiver.money,
-
-history:sendReceiver.history
-
-})
-
-.eq("id",sendReceiver.id);
-
-
-
-
-
-
-
-
-await supabaseClient
-
-.from("transfers")
-
-.insert({
-
-sender:currentClient.name,
-
-receiver:sendReceiver.name,
-
-amount:sendAmount,
-
-date:date
-
-});
-
-
-
-
-
-
-
-
-stcbAlert("✅ Platba odeslána");
-
-
-
-updateAccount();
-
-
-
-document.getElementById("sendConfirm")
-
-.style.display="none";
-
-
-
-}
-
-
-
-</script>
-
-<!-- QR PLATBA -->
-
-
-<div id="qr" class="page">
-
-
-<div class="card">
-
-
-<h1>
-📷 QR Platba
-</h1>
-
-
-<p>
-Namiř kameru na QR kód
-</p>
-
-
-<div id="qrReader"></div>
-
-
-<p id="qrMsg"></p>
-
-
-</div>
-
-
-
-
-
-
-
-<div id="qrConfirm" class="card" style="display:none;">
-
-
-<h2>
-🔐 Potvrzení QR platby
-</h2>
-
-
-<p id="qrInfo"></p>
-
-
-
-<input id="qrPin"
-type="password"
-placeholder="🔐 Tvůj PIN">
-
-
-
-<button onclick="finishQR()">
-
-✅ Zaplatit
-
-</button>
-
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-
-<script>
-
-
-let qrScanner=null;
-
-let qrReceiver=null;
-
-let qrAmount=0;
-
-let qrRunning=false;
-
-
-
-
-
-
-
-const oldOpenPageQR=openPage;
-
-
-
-openPage=function(id){
-
-
-oldOpenPageQR(id);
-
-
-
-if(id==="qr"){
-
-
-startQR();
-
-
-}
-
-
-}
-
-
-
-
-
-
-
-
-async function startQR(){
-
-
-
-if(qrRunning)return;
-
-
-
-
-
-try{
-
-
-
-qrScanner=new Html5Qrcode("qrReader");
-
-
-
-
-
-await qrScanner.start(
-
-
-{
-
-facingMode:"environment"
-
-},
-
-
-{
-
-fps:15,
-
-qrbox:300
-
-},
-
-
-(text)=>{
-
-
-console.log("QR:",text);
-
-
-readQR(text);
-
-
-}
-
-
-);
-
-
-
-
-qrRunning=true;
-
-
-
-}
-
-catch(error){
-
-
-console.log(error);
-
-
-stcbAlert("❌ Kamera nebyla povolena");
-
-
-}
-
-
-
-}
-
-
-
-
-
-
-
-
-
-async function readQR(text){
-
-
-
-text=text.trim();
-
-
-
-// QR formát:
-// 569-Torunn
-
-
-
-let parts=text.split("-");
-
-
-
-
-
-
-if(parts.length!==2){
-
-
-stcbAlert("❌ Špatný QR kód");
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-let amount=Number(parts[0]);
-
-let name=parts[1].trim();
-
-
-
-
-
-
-
-if(amount<=0){
-
-
-stcbAlert("❌ Špatná částka");
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-
-
-const {data:user,error}=await supabaseClient
-
-.from("clients")
-
-.select("*")
-
-.ilike("name",`%${name}%`)
-
-.maybeSingle();
-
-
-
-
-
-
-
-console.log("Hledám:",name,user,error);
-
-
-
-
-
-
-
-if(error || !user){
-
-
-stcbAlert("❌ Příjemce neexistuje");
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-if(user.id===currentClient.id){
-
-
-stcbAlert("❌ Nemůžeš poslat sám sobě");
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-if(Number(currentClient.money)<amount){
-
-
-stcbAlert("❌ Nemáš dost peněz");
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-qrReceiver=user;
-
-qrAmount=amount;
-
-
-
-
-
-
-
-document.getElementById("qrInfo")
-
-.innerHTML=
-
-`
-
-👤 Komu:
-<b>${user.name}</b>
-
-<br><br>
-
-💰 Částka:
-<b>${amount.toLocaleString("cs-CZ")} Kč</b>
-
-<br><br>
-
-📤 Odesílá:
-<b>${currentClient.name}</b>
-
-`;
-
-
-
-
-
-
-
-document.getElementById("qrConfirm")
-
-.style.display="block";
-
-
-
-stcbAlert("✅ QR nalezen");
-
-
-
-
-
-
-
-if(qrScanner){
-
-
-await qrScanner.stop();
-
-
-qrRunning=false;
-
-
-}
-
-
-
-}
-
-
-
-</script>
-
-
-<!-- HISTORIE -->
-
-
-<div id="history" class="page">
-
-
-<div class="card">
-
-
-<h1>
-📜 Historie plateb
-</h1>
-
-
-<div id="historyList">
-
-Žádné pohyby
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-
-<script>
-
-
-async function finishQR(){
-
-
-
-let pin=document
-
-.getElementById("qrPin")
-
-.value
-
-.trim();
-
-
-
-
-
-
-
-if(pin!==currentClient.pin){
-
-
-stcbAlert("❌ Špatný PIN");
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-let date=new Date()
-
-.toLocaleString("cs-CZ");
-
-
-
-
-
-
-
-currentClient.money=
-
-Number(currentClient.money)-qrAmount;
-
-
-
-qrReceiver.money=
-
-Number(qrReceiver.money)+qrAmount;
-
-
-
-
-
-
-
-currentClient.history=
-
-currentClient.history || [];
-
-
-
-qrReceiver.history=
-
-qrReceiver.history || [];
-
-
-
-
-
-
-
-currentClient.history.push({
-
-text:
-
-"📤 QR platba "+
-
-qrAmount.toLocaleString("cs-CZ")
-
-+" Kč pro "+qrReceiver.name,
-
-date:date
-
-});
-
-
-
-
-
-
-
-
-qrReceiver.history.push({
-
-text:
-
-"📥 QR platba "+
-
-qrAmount.toLocaleString("cs-CZ")
-
-+" Kč od "+currentClient.name,
-
-date:date
-
-});
-
-
-
-
-
-
-
-
-await supabaseClient
-
-.from("clients")
-
-.update({
-
-money:currentClient.money,
-
-history:currentClient.history
-
-})
-
-.eq("id",currentClient.id);
-
-
-
-
-
-
-
-
-await supabaseClient
-
-.from("clients")
-
-.update({
-
-money:qrReceiver.money,
-
-history:qrReceiver.history
-
-})
-
-.eq("id",qrReceiver.id);
-
-
-
-
-
-
-
-
-await supabaseClient
-
-.from("transfers")
-
-.insert({
-
-sender:currentClient.name,
-
-receiver:qrReceiver.name,
-
-amount:qrAmount,
-
-date:date
-
-});
-
-
-
-
-
-
-
-stcbAlert("✅ QR platba odeslána");
-
-
-
-updateAccount();
-
-
-
-document.getElementById("qrConfirm")
-
-.style.display="none";
-
-
-
-}
-
-
-
-
-
-
-
-
-
-function loadHistory(){
-
-
-
-let box=document
-
-.getElementById("historyList");
-
-
-
-if(!box || !currentClient)return;
-
-
-
-
-
-
-
-let history=currentClient.history || [];
-
-
-
-
-
-
-
-if(history.length===0){
-
-
-box.innerHTML="Žádné pohyby";
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-box.innerHTML="";
-
-
-
-
-
-
-
-history.slice().reverse().forEach(item=>{
-
-
-
-box.innerHTML+=`
-
-<div class="card">
-
-${item.text}
-
-<br>
-
-🕒 ${item.date}
-
-</div>
-
-`;
-
-
-
-});
-
-
-
-}
-
-
-
-
-
-
-
-
-
-const oldUpdateAccountFinal=updateAccount;
-
-
-
-updateAccount=function(){
-
-
-oldUpdateAccountFinal();
-
-
-loadHistory();
-
-
-}
-
-
-
-
-
-
-
-
-
-setInterval(async()=>{
-
-
-
-if(!currentClient)return;
-
-
-
-
-
-
-
-const {data,error}=await supabaseClient
-
-.from("clients")
-
-.select("*")
-
-.eq("id",currentClient.id)
-
-.maybeSingle();
-
-
-
-
-
-
-
-if(!error && data){
-
-
-currentClient=data;
-
-
-updateAccount();
-
-
-}
-
-
-
-},5000);
-
-
-
-
-
-
-
-</script>
-
-
-</div>
-
 
 </body>
-
 </html>
