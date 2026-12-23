@@ -7,6 +7,7 @@
 <title>SirTros-city Bank</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>window.addEventListener("error", function(e) { if (e.target && e.target.tagName === "SCRIPT" && /supabase/i.test(e.target.src || "")) { const m=document.getElementById("loginMsg"); if(m) m.textContent="Nepodařilo se načíst knihovnu Supabase. Zkontroluj připojení k internetu."; } }, true);</script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
 
@@ -1048,10 +1049,23 @@ button { -webkit-tap-highlight-color:transparent; }
 
 /* SUPABASE */
 
-const supabaseClient = window.supabase.createClient(
-  "https://knpkaoddloxtzdtzwjle.supabase.co",
-  "sb_publishable_6_Qh3KpwhahrywU2o2irDg_ffK-MP3z"
-);
+const SUPABASE_URL = "https://knpkaoddloxtzdtzwjle.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6_Qh3KpwhahrywU2o2irDg_ffK-MP3z";
+let supabaseClient = null;
+let supabaseInitError = null;
+
+try {
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    throw new Error("Knihovna Supabase se nenačetla.");
+  }
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { headers: { "X-Client-Info": "sirtros-city-bank-web" } }
+  });
+} catch (error) {
+  supabaseInitError = error;
+  console.error("Supabase initialization error:", error);
+}
 
 let currentClient = null;
 let sendReceiver = null;
@@ -1063,7 +1077,6 @@ let qrRunning = false;
 let refreshTimer = null;
 let paymentBusy = false;
 let cardBusy = false;
-let cardCooldownTimer = null;
 let paymentLinkHandled = false;
 
 const $ = id => document.getElementById(id);
@@ -1146,6 +1159,11 @@ async function login() {
 
   setMessage("loginMsg", "");
 
+  if (!supabaseClient) {
+    setMessage("loginMsg", "Supabase není načtený: " + (supabaseInitError?.message || "zkontroluj internetové připojení"));
+    return;
+  }
+
   if (!name || !pin) {
     setMessage("loginMsg", "Vyplň jméno a PIN.");
     return;
@@ -1164,7 +1182,8 @@ async function login() {
 
     if (error) {
       console.error("Login error:", error);
-      setMessage("loginMsg", "Chyba databáze: " + error.message);
+      const detail = error.message || error.details || error.hint || "Neznámá chyba";
+      setMessage("loginMsg", "Supabase odpověděl chybou: " + detail);
       return;
     }
 
@@ -1194,8 +1213,6 @@ function showBank() {
 
   updateAccount();
   openPage("home");
-  startCardCooldownTicker();
-
   clearInterval(refreshTimer);
   refreshTimer = setInterval(refreshAccount, 10000);
 }
@@ -1239,61 +1256,7 @@ async function refreshAccount() {
   }
 }
 
-/* VIRTUAL CARD: active + card_locked_until (Supabase) */
-function getCardLockUntil() {
-  const value = currentClient?.card_locked_until;
-  if (!value) return null;
-  const timestamp = new Date(value).getTime();
-  return Number.isFinite(timestamp) ? timestamp : null;
-}
-
-function formatRemaining(ms) {
-  const total = Math.max(0, Math.ceil(ms / 1000));
-  const minutes = Math.floor(total / 60);
-  const seconds = total % 60;
-  return `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
-}
-
-function startCardCooldownTicker() {
-  clearInterval(cardCooldownTimer);
-  updateCardCooldownUI();
-  cardCooldownTimer = setInterval(updateCardCooldownUI, 1000);
-}
-
-function updateCardCooldownUI() {
-  if (!currentClient) return;
-  const active = currentClient.active === true;
-  const until = getCardLockUntil();
-  const remaining = until ? until - Date.now() : 0;
-  const lockedByCooldown = !active && until && remaining > 0;
-  const button = $("toggleCardButton");
-  const msg = $("cardMsg");
-  if (!button) return;
-  if (cardBusy) return;
-  if (active) {
-    button.disabled = false;
-    button.textContent = "Zamknout kartu";
-    button.className = "secondary danger";
-    if (msg.textContent.startsWith("Kartu lze znovu odemknout")) msg.textContent = "";
-  } else if (lockedByCooldown) {
-    button.disabled = true;
-    button.textContent = "Odemčení za " + formatRemaining(remaining);
-    button.className = "primary";
-    msg.textContent = "Karta je bezpečnostně zamknutá. Po uplynutí ochranné lhůty ji bude možné odemknout.";
-  } else if (until) {
-    button.disabled = false;
-    button.textContent = "Odemknout kartu";
-    button.className = "primary";
-    msg.textContent = "Ochranná lhůta skončila. Odemčení bude potvrzeno po krátkém ověření.";
-  } else {
-    // Starší nebo ručně zamknuté karty bez časového údaje může odemknout pouze správce v Supabase.
-    button.disabled = true;
-    button.textContent = "Odemknutí správcem";
-    button.className = "primary";
-    msg.textContent = "Tato karta je zamknutá. Pro její odemčení kontaktuj správce banky.";
-  }
-}
-
+/* VIRTUAL CARD: only active ON/OFF state in Supabase */
 function renderVirtualCard() {
   if (!currentClient) return;
   const active = currentClient.active === true;
@@ -1306,7 +1269,6 @@ function renderVirtualCard() {
   const digits = String(currentClient.id || "0").replace(/\D/g, "").padStart(4,"0").slice(-4);
   $("demoCardNumber").textContent = "4000 1234 5678 " + digits;
   $("virtualCard").style.filter = active ? "none" : "grayscale(.85) brightness(.65)";
-  updateCardCooldownUI();
   refreshIcons();
 }
 
@@ -1318,42 +1280,26 @@ function paymentsAllowed(showNotice = true) {
 
 $("toggleCardButton").addEventListener("click", async () => {
   if (!currentClient || cardBusy) return;
-  const wasActive = currentClient.active === true;
-  const until = getCardLockUntil();
-  if (!wasActive && (!until || until > Date.now())) {
-    updateCardCooldownUI();
-    return;
-  }
   cardBusy = true;
-  const nextActive = !wasActive;
+  const nextActive = currentClient.active !== true;
   const button = $("toggleCardButton");
   button.disabled = true;
-  setMessage("cardMsg", nextActive ? "Probíhá ověření odemčení…" : "Probíhá bezpečnostní zamykání karty…");
+  setMessage("cardMsg", nextActive ? "Odemykám kartu…" : "Zamykám kartu…");
   try {
-    for (let seconds = 5; seconds >= 1; seconds--) {
-      button.textContent = (nextActive ? "Odemčení" : "Zamykání") + " · " + seconds + " s";
-      await new Promise(resolve => setTimeout(resolve, 1000));
-    }
-    button.textContent = "Ukládám změnu…";
-    const update = nextActive
-      ? { active: true, card_locked_until: null }
-      : { active: false, card_locked_until: new Date(Date.now() + 10 * 60 * 1000).toISOString() };
     const { data, error } = await supabaseClient
       .from("clients")
-      .update(update)
+      .update({ active: nextActive })
       .eq("id", currentClient.id)
-      .select("active, card_locked_until")
+      .select("active")
       .maybeSingle();
     if (error) throw error;
-    if (!data) throw new Error("Změnu se nepodařilo potvrdit.");
+    if (!data) throw new Error("Databáze nepotvrdila změnu karty.");
     currentClient.active = data.active === true;
-    currentClient.card_locked_until = data.card_locked_until;
     renderVirtualCard();
-    toast(currentClient.active ? "Karta je odemčená." : "Karta je zamknutá na 10 minut.", "success");
+    setMessage("cardMsg", currentClient.active ? "Karta je aktivní." : "Karta je zamknutá.");
   } catch (error) {
     console.error("Card update error:", error);
-    setMessage("cardMsg", "Změnu se nepodařilo uložit. Zkontroluj nastavení banky.");
-    renderVirtualCard();
+    setMessage("cardMsg", "Změnu karty se nepodařilo uložit: " + (error.message || "neznámá chyba"));
   } finally {
     cardBusy = false;
     renderVirtualCard();
@@ -1493,7 +1439,6 @@ $("profileLogoutButton").addEventListener("click", logout);
 async function logout() {
   stopQR();
   clearInterval(refreshTimer);
-  clearInterval(cardCooldownTimer);
 
   currentClient = null;
   paymentLinkHandled = false;
@@ -1535,12 +1480,11 @@ async function prepareSend() {
   if (!paymentsAllowed()) return;
 
   // Ověř aktuální zůstatek přímo v databázi ještě před přípravou platby.
-  const fresh = await supabaseClient.from("clients").select("money, active, card_locked_until").eq("id", currentClient.id).maybeSingle();
-  if (fresh.error || !fresh.data) { setMessage("sendMsg", "Nepodařilo se ověřit účet. Zkus to znovu."); return; }
+  const fresh = await supabaseClient.from("clients").select("money, active").eq("id", currentClient.id).maybeSingle();
+  if (fresh.error || !fresh.data) { setMessage("sendMsg", "Nepodařilo se ověřit účet: " + (fresh.error?.message || "záznam nebyl nalezen")); return; }
   currentClient.money = fresh.data.money;
   currentClient.active = fresh.data.active === true;
-  currentClient.card_locked_until = fresh.data.card_locked_until;
-  if (!paymentsAllowed()) { setMessage("sendMsg", "Platby jsou zablokované, protože je karta zamknutá."); renderVirtualCard(); return; }
+  if (!paymentsAllowed()) { setMessage("sendMsg", "Platba je zablokovaná, protože je karta zamknutá."); renderVirtualCard(); return; }
 
   const name = $("receiverName").value.trim();
   const amount = Number($("sendAmount").value);
@@ -1994,6 +1938,29 @@ function loadHistory() {
   renderHistory($("recentHistory"), history.slice(-4));
 }
 
+/* SUPABASE CONNECTION CHECK */
+async function checkSupabaseConnection() {
+  if (!supabaseClient) {
+    setMessage("loginMsg", "Supabase knihovna není dostupná. Obnov stránku nebo zkontroluj internet.");
+    return;
+  }
+  try {
+    const { error } = await supabaseClient.from("clients").select("id").limit(1);
+    if (error) {
+      console.error("Supabase connection check:", error);
+      setMessage("loginMsg", "Supabase je dosažitelný, ale databáze odmítla přístup: " + (error.message || "zkontroluj API klíč a RLS oprávnění"));
+    } else {
+      setMessage("loginMsg", "Připojení k databázi Supabase je aktivní.");
+      setTimeout(() => {
+        if ($("loginMsg").textContent === "Připojení k databázi Supabase je aktivní.") setMessage("loginMsg", "");
+      }, 3500);
+    }
+  } catch (error) {
+    console.error("Supabase network error:", error);
+    setMessage("loginMsg", "Nelze se spojit se Supabase: " + (error.message || "zkontroluj internetové připojení"));
+  }
+}
+
 /* ICONS */
 
 function refreshIcons() {
@@ -2003,6 +1970,7 @@ function refreshIcons() {
 }
 
 refreshIcons();
+checkSupabaseConnection();
 </script>
 
 </body>
