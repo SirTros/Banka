@@ -642,6 +642,74 @@ input:focus {
 .notification-copy small { color:var(--muted);font-size:11px;display:block;margin-top:5px; }
 @media(max-width:600px) { .stat-grid{grid-template-columns:1fr;} .bank-card-visual{padding:21px;min-height:220px;} .bank-card-bottom{gap:25px;} }
 
+
+/* RESPONSIVE POLISH */
+.content { width:100%; max-width:1240px; padding:clamp(22px,3vw,38px); }
+.page-heading { margin-bottom:26px; }
+.page-heading h1 { letter-spacing:-.7px; }
+.card { box-shadow:0 12px 35px #00000012; }
+.grid { align-items:stretch; }
+.card-management { display:grid; grid-template-columns:minmax(280px,420px) minmax(230px,1fr); align-items:center; gap:clamp(22px,4vw,48px); padding:clamp(20px,3vw,30px); }
+.bank-card-visual { width:100%; max-width:420px; aspect-ratio:1.586; min-height:0; height:auto; padding:clamp(17px,2.4vw,25px); margin:0 auto; border-radius:20px; display:flex; flex-direction:column; justify-content:space-between; }
+.bank-card-number { margin:0; font-size:clamp(15px,1.8vw,21px); letter-spacing:clamp(1px,.25vw,2px); white-space:nowrap; }
+.bank-card-bottom { justify-content:flex-start; gap:clamp(14px,2.3vw,30px); }
+.bank-card-meta small { font-size:8px; }
+.bank-card-meta strong { font-size:clamp(9px,1vw,11px); }
+.bank-card-chip { width:36px; height:27px; margin-left:auto; flex:0 0 auto; }
+.card-management-info { min-width:0; }
+.card-status-line { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.demo-note { color:var(--muted); font-size:11px; }
+.card-management .helper-text { max-width:440px; margin:18px 0; }
+.card-management .card-actions { max-width:330px; }
+.card-management .card-actions button { min-width:0; width:100%; }
+.card-management .message { min-height:20px; }
+.stat-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+button { -webkit-tap-highlight-color:transparent; }
+@media(max-width:1050px) {
+  .sidebar { width:215px; }
+  .main { margin-left:215px; }
+  .card-management { grid-template-columns:minmax(250px,380px) minmax(210px,1fr); gap:22px; }
+}
+@media(max-width:850px) {
+  .sidebar { width:100%; height:74px; padding:5px 8px max(5px,env(safe-area-inset-bottom)); justify-content:flex-start; gap:4px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; }
+  .sidebar::-webkit-scrollbar { display:none; }
+  .brand,.nav-label,.sidebar-bottom { display:none; }
+  .nav-button { flex:0 0 76px; width:76px; min-width:76px; height:62px; padding:6px 3px; margin:0; border-radius:12px; font-size:9px; gap:4px; white-space:nowrap; }
+  .nav-button svg { width:19px; height:19px; }
+  .nav-button.active { box-shadow:inset 0 2px #3985ff; }
+  .main { margin-left:0; padding-bottom:88px; }
+  .topbar { height:64px; padding:0 18px; }
+  .content { padding:23px 18px; }
+  .card-management { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .bank-card-visual { max-width:420px; }
+  .card-management-info { width:100%; max-width:520px; margin:0 auto; }
+}
+@media(max-width:600px) {
+  .content { padding:20px 13px; }
+  .page-heading { margin-bottom:19px; }
+  .page-heading h1 { font-size:23px; }
+  .card { padding:18px; border-radius:18px; }
+  .card-management { padding:15px; gap:18px; }
+  .bank-card-visual { width:100%; max-width:390px; padding:16px; border-radius:16px; }
+  .bank-card-brand { font-size:11px; letter-spacing:1px; }
+  .bank-card-number { font-size:clamp(13px,4vw,18px); letter-spacing:1px; }
+  .bank-card-bottom { gap:13px; }
+  .bank-card-meta small { font-size:7px; margin-bottom:3px; }
+  .bank-card-meta strong { font-size:9px; }
+  .bank-card-chip { width:29px; height:22px; border-radius:6px; }
+  .card-status-line { align-items:flex-start; }
+  .card-management .card-actions { max-width:none; }
+  .card-management .card-actions button { min-height:48px; }
+  .stat-grid { grid-template-columns:1fr; }
+  .chart-wrap { gap:5px; }
+  .top-user { font-size:11px; }
+}
+@media(max-width:360px) {
+  .nav-button { flex-basis:68px; width:68px; min-width:68px; font-size:8px; }
+  .bank-card-number { font-size:12px; }
+  .bank-card-bottom { gap:9px; }
+}
+
 </style>
 </head>
 
@@ -655,7 +723,7 @@ input:focus {
   <div class="login-card">
     <div class="logo"><i data-lucide="landmark"></i></div>
     <h1>SirTros-city Bank</h1>
-    <p class="subtitle">Vítej ve své digitální bance. Přihlas se ke svému účtu.</p>
+    <p class="subtitle">Vítej ve své digitální bance.<br>Přihlas se ke svému účtu.</p>
 
     <form id="loginForm">
       <div class="field">
@@ -680,7 +748,7 @@ input:focus {
     </form>
 
     <div id="loginMsg" class="message" role="status"></div>
-    <div class="login-footer">SirTros-city Bank · DIGITÁLNÍ BANKOVNICTVÍ</div>
+    <div class="login-footer">SIRTROS-CITY BANK · DIGITÁLNÍ BANKOVNICTVÍ</div>
   </div>
 </section>
 
@@ -691,7 +759,7 @@ input:focus {
   <aside class="sidebar">
     <div class="brand">
       <div class="logo"><i data-lucide="landmark"></i></div>
-      <span>SirTros-city\<span style="color:#6e829f;font-size:11px">BANK</span></span>
+      <span>SirTros-city <span style="color:#6e829f;font-size:11px">BANK</span></span>
     </div>
 
     <div class="nav-label">HLAVNÍ MENU</div>
@@ -883,9 +951,9 @@ input:focus {
       <section id="card" class="page">
         <div class="page-heading">
           <h1>Platební karta</h1>
-          <p>Spravuj svou virtuální kartu SirTros-city Bank.</p>
+          <p>Správa tvé virtuální karty.</p>
         </div>
-        <div class="card">
+        <div class="card card-management">
           <div class="bank-card-visual" id="virtualCard">
             <div class="bank-card-top">
               <div class="bank-card-brand">SIRTROS-CITY <span style="font-weight:400">BANK</span></div>
@@ -898,15 +966,20 @@ input:focus {
               <div class="bank-card-chip"></div>
             </div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">
-            <div><div class="stat-label">Stav virtuální karty</div><div id="cardState" class="bank-card-state"><i data-lucide="check-circle" style="width:15px"></i> Aktivní</div></div>
-            <span class="stat-label">DEMO KARTA · NEPLATÍ V OBCHODECH</span>
+          <div class="card-management-info">
+            <div class="card-status-line">
+              <div>
+                <div class="stat-label">Aktuální stav</div>
+                <div id="cardState" class="bank-card-state"><i data-lucide="check-circle" style="width:15px"></i> Aktivní</div>
+              </div>
+              <span class="demo-note">Ukázková virtuální karta</span>
+            </div>
+            <p class="helper-text">Kartu můžeš kdykoliv zamknout nebo znovu odemknout. Změna se bezpečně uloží.</p>
+            <div class="card-actions">
+              <button class="primary" id="toggleCardButton" type="button">Zamknout kartu</button>
+            </div>
+            <div id="cardMsg" class="message" role="status" aria-live="polite"></div>
           </div>
-          <div class="card-actions">
-            <button class="primary" id="toggleCardButton" type="button">Zamknout kartu</button>
-          </div>
-          <p class="helper-text" id="cardHelp">Stav karty se ukládá do pole <strong>clients.active</strong>. Nevede se žádná historie zamykání ani odemykání.</p>
-          <div id="cardMsg" class="message" role="status"></div>
         </div>
       </section>
 
@@ -987,6 +1060,9 @@ let qrScanner = null;
 let qrRunning = false;
 let refreshTimer = null;
 let paymentBusy = false;
+let cardBusy = false;
+let cardCooldownTimer = null;
+let paymentLinkHandled = false;
 
 const $ = id => document.getElementById(id);
 
@@ -1060,6 +1136,7 @@ async function login() {
     currentClient = data;
     if (typeof currentClient.active !== "boolean") currentClient.active = false;
     showBank();
+    await handlePaymentLink();
 
   } catch (error) {
     console.error(error);
@@ -1077,6 +1154,7 @@ function showBank() {
 
   updateAccount();
   openPage("home");
+  startCardCooldownTicker();
 
   clearInterval(refreshTimer);
   refreshTimer = setInterval(refreshAccount, 10000);
@@ -1121,7 +1199,61 @@ async function refreshAccount() {
   }
 }
 
-/* VIRTUAL CARD: clients.active is the ONLY stored card state. */
+/* VIRTUAL CARD: active + card_locked_until (Supabase) */
+function getCardLockUntil() {
+  const value = currentClient?.card_locked_until;
+  if (!value) return null;
+  const timestamp = new Date(value).getTime();
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+function formatRemaining(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+}
+
+function startCardCooldownTicker() {
+  clearInterval(cardCooldownTimer);
+  updateCardCooldownUI();
+  cardCooldownTimer = setInterval(updateCardCooldownUI, 1000);
+}
+
+function updateCardCooldownUI() {
+  if (!currentClient) return;
+  const active = currentClient.active === true;
+  const until = getCardLockUntil();
+  const remaining = until ? until - Date.now() : 0;
+  const lockedByCooldown = !active && until && remaining > 0;
+  const button = $("toggleCardButton");
+  const msg = $("cardMsg");
+  if (!button) return;
+  if (cardBusy) return;
+  if (active) {
+    button.disabled = false;
+    button.textContent = "Zamknout kartu";
+    button.className = "secondary danger";
+    if (msg.textContent.startsWith("Kartu lze znovu odemknout")) msg.textContent = "";
+  } else if (lockedByCooldown) {
+    button.disabled = true;
+    button.textContent = "Odemčení za " + formatRemaining(remaining);
+    button.className = "primary";
+    msg.textContent = "Karta je bezpečnostně zamknutá. Po uplynutí ochranné lhůty ji bude možné odemknout.";
+  } else if (until) {
+    button.disabled = false;
+    button.textContent = "Odemknout kartu";
+    button.className = "primary";
+    msg.textContent = "Ochranná lhůta skončila. Odemčení bude potvrzeno po krátkém ověření.";
+  } else {
+    // Starší nebo ručně zamknuté karty bez časového údaje může odemknout pouze správce v Supabase.
+    button.disabled = true;
+    button.textContent = "Odemknutí správcem";
+    button.className = "primary";
+    msg.textContent = "Tato karta je zamknutá. Pro její odemčení kontaktuj správce banky.";
+  }
+}
+
 function renderVirtualCard() {
   if (!currentClient) return;
   const active = currentClient.active === true;
@@ -1130,38 +1262,60 @@ function renderVirtualCard() {
   state.innerHTML = active
     ? '<i data-lucide="check-circle" style="width:15px"></i> Aktivní'
     : '<i data-lucide="lock" style="width:15px"></i> Zamknutá';
-  $("toggleCardButton").textContent = active ? "Zamknout kartu" : "Odemknout kartu";
-  $("toggleCardButton").className = active ? "secondary danger" : "primary";
-  $("toggleCardButton").disabled = false;
   $("cardHolder").textContent = String(currentClient.name || "KLIENT").toUpperCase();
   const digits = String(currentClient.id || "0").replace(/\D/g, "").padStart(4,"0").slice(-4);
   $("demoCardNumber").textContent = "4000 1234 5678 " + digits;
   $("virtualCard").style.filter = active ? "none" : "grayscale(.85) brightness(.65)";
+  updateCardCooldownUI();
   refreshIcons();
 }
 
+function paymentsAllowed(showNotice = true) {
+  const allowed = !!currentClient && currentClient.active === true;
+  if (!allowed && showNotice) toast("Platby jsou zablokované, protože je karta zamknutá.", "error");
+  return allowed;
+}
+
 $("toggleCardButton").addEventListener("click", async () => {
-  if (!currentClient) return;
-  const nextActive = currentClient.active !== true;
+  if (!currentClient || cardBusy) return;
+  const wasActive = currentClient.active === true;
+  const until = getCardLockUntil();
+  if (!wasActive && (!until || until > Date.now())) {
+    updateCardCooldownUI();
+    return;
+  }
+  cardBusy = true;
+  const nextActive = !wasActive;
   const button = $("toggleCardButton");
   button.disabled = true;
-  button.textContent = "Ukládám...";
-  setMessage("cardMsg", "");
+  setMessage("cardMsg", nextActive ? "Probíhá ověření odemčení…" : "Probíhá bezpečnostní zamykání karty…");
   try {
+    for (let seconds = 5; seconds >= 1; seconds--) {
+      button.textContent = (nextActive ? "Odemčení" : "Zamykání") + " · " + seconds + " s";
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+    button.textContent = "Ukládám změnu…";
+    const update = nextActive
+      ? { active: true, card_locked_until: null }
+      : { active: false, card_locked_until: new Date(Date.now() + 10 * 60 * 1000).toISOString() };
     const { data, error } = await supabaseClient
       .from("clients")
-      .update({ active: nextActive })
+      .update(update)
       .eq("id", currentClient.id)
-      .select("active")
+      .select("active, card_locked_until")
       .maybeSingle();
     if (error) throw error;
-    if (!data) throw new Error("Databáze nepotvrdila změnu. Zkontroluj oprávnění UPDATE v Supabase.");
+    if (!data) throw new Error("Změnu se nepodařilo potvrdit.");
     currentClient.active = data.active === true;
+    currentClient.card_locked_until = data.card_locked_until;
     renderVirtualCard();
-    toast(currentClient.active ? "Karta byla odemčena." : "Karta byla zamknuta.", "success");
+    toast(currentClient.active ? "Karta je odemčená." : "Karta je zamknutá na 10 minut.", "success");
   } catch (error) {
     console.error("Card update error:", error);
-    setMessage("cardMsg", "Stav karty se nepodařilo uložit: " + (error.message || "neznámá chyba"));
+    setMessage("cardMsg", "Změnu se nepodařilo uložit. Zkontroluj nastavení banky.");
+    renderVirtualCard();
+  } finally {
+    cardBusy = false;
     renderVirtualCard();
   }
 });
@@ -1299,8 +1453,10 @@ $("profileLogoutButton").addEventListener("click", logout);
 async function logout() {
   stopQR();
   clearInterval(refreshTimer);
+  clearInterval(cardCooldownTimer);
 
   currentClient = null;
+  paymentLinkHandled = false;
   sendReceiver = null;
   qrReceiver = null;
 
@@ -1332,6 +1488,15 @@ $("cancelSendButton").addEventListener("click", () => {
 
 async function prepareSend() {
   if (!currentClient) return;
+  if (!paymentsAllowed()) return;
+
+  // Ověř aktuální zůstatek přímo v databázi ještě před přípravou platby.
+  const fresh = await supabaseClient.from("clients").select("money, active, card_locked_until").eq("id", currentClient.id).maybeSingle();
+  if (fresh.error || !fresh.data) { setMessage("sendMsg", "Nepodařilo se ověřit účet. Zkus to znovu."); return; }
+  currentClient.money = fresh.data.money;
+  currentClient.active = fresh.data.active === true;
+  currentClient.card_locked_until = fresh.data.card_locked_until;
+  if (!paymentsAllowed()) { setMessage("sendMsg", "Platby jsou zablokované, protože je karta zamknutá."); renderVirtualCard(); return; }
 
   const name = $("receiverName").value.trim();
   const amount = Number($("sendAmount").value);
@@ -1382,6 +1547,13 @@ async function prepareSend() {
 
 async function finishSend() {
   if (paymentBusy || !currentClient || !sendReceiver) return;
+  if (!paymentsAllowed()) return;
+
+  const fresh = await supabaseClient.from("clients").select("money, active").eq("id", currentClient.id).maybeSingle();
+  if (fresh.error || !fresh.data) { toast("Nepodařilo se ověřit zůstatek.", "error"); return; }
+  currentClient.money = fresh.data.money;
+  currentClient.active = fresh.data.active === true;
+  if (!paymentsAllowed()) return;
 
   const pin = $("sendPin").value.trim();
 
@@ -1427,6 +1599,19 @@ async function finishSend() {
 /* TRANSFER */
 
 async function transferMoney(receiver, amount, label) {
+  if (!paymentsAllowed()) return false;
+  const freshSender = await supabaseClient.from("clients").select("money, active").eq("id", currentClient.id).maybeSingle();
+  if (freshSender.error || !freshSender.data || freshSender.data.active !== true) {
+    currentClient.active = false;
+    renderVirtualCard();
+    toast("Platba byla zamítnuta. Karta je zamknutá.", "error");
+    return false;
+  }
+  currentClient.money = Number(freshSender.data.money || 0);
+  if (!Number.isSafeInteger(Number(amount)) || amount <= 0 || amount > currentClient.money) {
+    toast("Platba byla zamítnuta. Na účtu není dostatek peněz.", "error");
+    return false;
+  }
   const date = new Date().toLocaleString("cs-CZ");
 
   const senderNewMoney = Number(currentClient.money || 0) - amount;
@@ -1499,6 +1684,68 @@ async function transferMoney(receiver, amount, label) {
   return true;
 }
 
+/* PLATEBNÍ ODKAZY
+   Příklad: https://sirtros.github.io/Banka/#platba-SirTros-100
+   Název příjemce může obsahovat mezery nebo pomlčky; částka je vždy poslední údaj.
+*/
+function parsePaymentLink() {
+  const raw = String(window.location.hash || "").replace(/^#/, "");
+  if (!raw.toLowerCase().startsWith("platba-")) return null;
+
+  const payload = raw.slice("platba-".length);
+  const lastDash = payload.lastIndexOf("-");
+  if (lastDash <= 0) return { error: "Platební odkaz nemá správný formát." };
+
+  let name;
+  try {
+    name = decodeURIComponent(payload.slice(0, lastDash).replace(/\+/g, "%20")).trim();
+  } catch {
+    return { error: "Jméno příjemce v odkazu není platné." };
+  }
+
+  const amountText = payload.slice(lastDash + 1);
+  if (!/^\d+$/.test(amountText)) {
+    return { error: "Částka v platebním odkazu musí být celé číslo." };
+  }
+
+  const amount = Number(amountText);
+  if (!name || !Number.isSafeInteger(amount) || amount <= 0) {
+    return { error: "Odkaz obsahuje neplatného příjemce nebo částku." };
+  }
+  return { name, amount };
+}
+
+async function handlePaymentLink() {
+  if (paymentLinkHandled || !currentClient) return;
+  const payment = parsePaymentLink();
+  if (!payment) return;
+
+  paymentLinkHandled = true;
+  openPage("send");
+  $("sendConfirm").classList.add("hidden");
+  $("sendPin").value = "";
+
+  if (payment.error) {
+    setMessage("sendMsg", payment.error);
+    return;
+  }
+
+  $("receiverName").value = payment.name;
+  $("sendAmount").value = String(payment.amount);
+  setMessage("sendMsg", "Ověřuji příjemce, stav karty a zůstatek účtu…");
+  await prepareSend();
+
+  if (!$("sendConfirm").classList.contains("hidden")) {
+    setMessage("sendMsg", "Příjemce i zůstatek byly ověřeny. Zkontroluj platbu a potvrď ji svým PINem.");
+  }
+}
+
+// Odkaz na platbu funguje také tehdy, když už je bankovnictví otevřené.
+window.addEventListener("hashchange", () => {
+  paymentLinkHandled = false;
+  handlePaymentLink();
+});
+
 /* QR SCANNER */
 
 async function startQR() {
@@ -1545,6 +1792,7 @@ async function stopQR() {
 
 async function readQR(text) {
   if (!currentClient || qrReceiver) return;
+  if (!paymentsAllowed()) return;
 
   const parts = text.trim().split("-");
 
@@ -1598,6 +1846,7 @@ $("finishQRButton").addEventListener("click", finishQR);
 
 async function finishQR() {
   if (paymentBusy || !currentClient || !qrReceiver) return;
+  if (!paymentsAllowed()) return;
 
   if (String($("qrPin").value.trim()) !== String(currentClient.pin)) {
     toast("Nesprávný PIN.", "error");
