@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -215,6 +214,7 @@ input:focus {
 }
 
 .nav-button svg { width:19px;height:19px; }
+.nav-count { background:#3985ff;color:white;border-radius:20px;padding:2px 6px;font-size:10px;margin-left:auto; }
 
 .nav-button:hover {
   background:#ffffff0b;
@@ -595,6 +595,53 @@ input:focus {
   .card { padding:19px; }
   .top-user { font-size:11px; }
 }
+
+/* CARD, STATISTICS & NOTIFICATIONS */
+.bank-card-visual {
+  position:relative; overflow:hidden; min-height:235px; padding:27px;
+  border-radius:24px; background:radial-gradient(circle at 85% 15%,#ffffff30,transparent 30%),
+  linear-gradient(125deg,#183d80,#176f9f 55%,#22a5b7);
+  box-shadow:0 22px 55px #0005; border:1px solid #ffffff25; margin-bottom:20px;
+}
+.bank-card-visual:after { content:""; position:absolute; width:260px;height:260px;border:1px solid #ffffff22;border-radius:50%;right:-95px;bottom:-170px; }
+.bank-card-top,.bank-card-bottom { display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1; }
+.bank-card-brand { font-size:14px;font-weight:800;letter-spacing:1.5px; }
+.bank-card-chip { width:42px;height:31px;border-radius:8px;background:linear-gradient(135deg,#e9d8a6,#a78b50);border:1px solid #fff7; }
+.bank-card-number { margin:32px 0 25px;font-size:clamp(18px,3vw,24px);letter-spacing:2px;font-weight:700;position:relative;z-index:1; }
+.bank-card-bottom { justify-content:flex-start;gap:45px; }
+.bank-card-meta small { display:block;color:#ffffffa8;font-size:9px;letter-spacing:1px;margin-bottom:5px; }
+.bank-card-meta strong { font-size:12px;letter-spacing:.5px; }
+.bank-card-state { display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:700;background:#35d69a20;color:var(--green); }
+.bank-card-state.locked { background:#ff647c20;color:#ff8797; }
+.card-actions { display:flex;gap:12px;flex-wrap:wrap; }
+.card-actions button { flex:1;min-width:170px; }
+.helper-text { color:var(--muted);font-size:12px;line-height:1.7;margin-top:14px; }
+.stat-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px; }
+.stat-tile { background:#ffffff08;border:1px solid var(--border);border-radius:16px;padding:17px; }
+.stat-tile small { color:var(--muted);font-size:11px; }
+.stat-tile strong { display:block;font-size:20px;margin-top:9px; }
+.chart-wrap { display:flex;align-items:flex-end;gap:12px;height:190px;padding:18px 4px 0;border-bottom:1px solid var(--border); }
+.chart-column { flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;min-width:0; }
+.chart-bars { height:145px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px; }
+.chart-bar { width:min(24px,45%);min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#42d8c4,#2586ed); }
+.chart-bar.expense { background:linear-gradient(180deg,#ff9a9e,#f05b78); }
+.chart-column span { color:var(--muted);font-size:10px; }
+.chart-legend { display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:16px; }
+.legend-dot { display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#32cdbd; }
+.legend-dot.expense { background:#f06b83; }
+.category-row { display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border); }
+.category-row:last-child { border:0; }
+.category-row strong { margin-left:auto;font-size:13px; }
+.notification-item { display:flex;gap:13px;padding:16px 0;border-bottom:1px solid var(--border); }
+.notification-item:last-child { border:0; }
+.notification-icon { flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#3985ff20;color:#69aaff; }
+.notification-icon.in { background:#35d69a18;color:var(--green); }
+.notification-icon.out { background:#ff647c18;color:var(--red); }
+.notification-copy { min-width:0;flex:1; }
+.notification-copy strong { font-size:13px;display:block; }
+.notification-copy small { color:var(--muted);font-size:11px;display:block;margin-top:5px; }
+@media(max-width:600px) { .stat-grid{grid-template-columns:1fr;} .bank-card-visual{padding:21px;min-height:220px;} .bank-card-bottom{gap:25px;} }
+
 </style>
 </head>
 
@@ -608,7 +655,7 @@ input:focus {
   <div class="login-card">
     <div class="logo"><i data-lucide="landmark"></i></div>
     <h1>SirTros-city Bank</h1>
-    <p class="subtitle">Vítej ve své digitální bance.<br>Přihlas se ke svému účtu.</p>
+    <p class="subtitle">Vítej ve své digitální bance.Přihlas se ke svému účtu.</p>
 
     <form id="loginForm">
       <div class="field">
@@ -633,7 +680,7 @@ input:focus {
     </form>
 
     <div id="loginMsg" class="message" role="status"></div>
-    <div class="login-footer">SIRTROS-CITY BANK · DIGITÁLNÍ BANKOVNICTVÍ</div>
+    <div class="login-footer">SirTros-city Bank · DIGITÁLNÍ BANKOVNICTVÍ</div>
   </div>
 </section>
 
@@ -644,7 +691,7 @@ input:focus {
   <aside class="sidebar">
     <div class="brand">
       <div class="logo"><i data-lucide="landmark"></i></div>
-      <span>SirTros-city<br><span style="color:#6e829f;font-size:11px">BANK</span></span>
+      <span>SirTros-city\<span style="color:#6e829f;font-size:11px">BANK</span></span>
     </div>
 
     <div class="nav-label">HLAVNÍ MENU</div>
@@ -663,6 +710,18 @@ input:focus {
 
     <button class="nav-button" data-page="history">
       <i data-lucide="history"></i> Historie
+    </button>
+
+    <button class="nav-button" data-page="card">
+      <i data-lucide="credit-card"></i> Platební karta
+    </button>
+
+    <button class="nav-button" data-page="stats">
+      <i data-lucide="chart-no-axes-combined"></i> Statistiky
+    </button>
+
+    <button class="nav-button" data-page="notifications">
+      <i data-lucide="bell"></i> Oznámení <span id="notificationCount" class="nav-count hidden">0</span>
     </button>
 
     <div class="sidebar-bottom">
@@ -820,6 +879,59 @@ input:focus {
         </div>
       </section>
 
+      <!-- VIRTUAL CARD -->
+      <section id="card" class="page">
+        <div class="page-heading">
+          <h1>Platební karta</h1>
+          <p>Spravuj svou virtuální kartu SirTros-city Bank.</p>
+        </div>
+        <div class="card">
+          <div class="bank-card-visual" id="virtualCard">
+            <div class="bank-card-top">
+              <div class="bank-card-brand">SIRTROS-CITY <span style="font-weight:400">BANK</span></div>
+              <i data-lucide="contactless" style="width:25px;height:25px"></i>
+            </div>
+            <div class="bank-card-number" id="demoCardNumber">4000 1234 5678 0000</div>
+            <div class="bank-card-bottom">
+              <div class="bank-card-meta"><small>DRŽITEL KARTY</small><strong id="cardHolder">KLIENT SIRTROS</strong></div>
+              <div class="bank-card-meta"><small>PLATNOST</small><strong>12/29</strong></div>
+              <div class="bank-card-chip"></div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+            <div><div class="stat-label">Stav virtuální karty</div><div id="cardState" class="bank-card-state"><i data-lucide="check-circle" style="width:15px"></i> Aktivní</div></div>
+            <span class="stat-label">DEMO KARTA · NEPLATÍ V OBCHODECH</span>
+          </div>
+          <div class="card-actions">
+            <button class="primary" id="toggleCardButton" type="button">Zamknout kartu</button>
+          </div>
+          <p class="helper-text" id="cardHelp">Stav karty se ukládá do pole <strong>clients.active</strong>. Nevede se žádná historie zamykání ani odemykání.</p>
+          <div id="cardMsg" class="message" role="status"></div>
+        </div>
+      </section>
+
+      <!-- STATISTICS -->
+      <section id="stats" class="page">
+        <div class="page-heading"><h1>Statistiky</h1><p>Přehled příjmů a výdajů podle uložených transakcí.</p></div>
+        <div class="stat-grid">
+          <div class="stat-tile"><small>Příjmy tento měsíc</small><strong class="positive" id="statsIncome">0 Kč</strong></div>
+          <div class="stat-tile"><small>Výdaje tento měsíc</small><strong class="negative" id="statsExpense">0 Kč</strong></div>
+          <div class="stat-tile"><small>Počet pohybů</small><strong id="statsCount">0</strong></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Příjmy a výdaje · posledních 6 měsíců</h3>
+          <div id="statsChart" class="chart-wrap"></div>
+          <div class="chart-legend"><span><i class="legend-dot"></i>Příjmy</span><span><i class="legend-dot expense"></i>Výdaje</span></div>
+        </div>
+        <div class="card"><h3 class="card-title">Kategorie plateb</h3><div id="statsCategories" class="empty">Zatím nejsou dostupná žádná data.</div></div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="notifications" class="page">
+        <div class="page-heading"><h1>Centrum oznámení</h1><p>Přehled událostí na tvém účtu.</p></div>
+        <div class="card"><h3 class="card-title">Poslední oznámení</h3><div id="notificationList" class="empty">Zatím žádná oznámení.</div></div>
+      </section>
+
       <!-- PROFILE -->
 
       <section id="profile" class="page">
@@ -888,7 +1000,7 @@ function escapeHTML(value) {
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
-    "'":"&#039;"
+    "'":"&#39;"
   })[char]);
 }
 
@@ -946,6 +1058,7 @@ async function login() {
     }
 
     currentClient = data;
+    if (typeof currentClient.active !== "boolean") currentClient.active = false;
     showBank();
 
   } catch (error) {
@@ -988,6 +1101,9 @@ function updateAccount() {
   $("profileAccount").textContent = account;
 
   loadHistory();
+  renderVirtualCard();
+  renderStatistics();
+  renderNotifications();
 }
 
 async function refreshAccount() {
@@ -1005,6 +1121,138 @@ async function refreshAccount() {
   }
 }
 
+/* VIRTUAL CARD: clients.active is the ONLY stored card state. */
+function renderVirtualCard() {
+  if (!currentClient) return;
+  const active = currentClient.active === true;
+  const state = $("cardState");
+  state.className = "bank-card-state" + (active ? "" : " locked");
+  state.innerHTML = active
+    ? '<i data-lucide="check-circle" style="width:15px"></i> Aktivní'
+    : '<i data-lucide="lock" style="width:15px"></i> Zamknutá';
+  $("toggleCardButton").textContent = active ? "Zamknout kartu" : "Odemknout kartu";
+  $("toggleCardButton").className = active ? "secondary danger" : "primary";
+  $("toggleCardButton").disabled = false;
+  $("cardHolder").textContent = String(currentClient.name || "KLIENT").toUpperCase();
+  const digits = String(currentClient.id || "0").replace(/\D/g, "").padStart(4,"0").slice(-4);
+  $("demoCardNumber").textContent = "4000 1234 5678 " + digits;
+  $("virtualCard").style.filter = active ? "none" : "grayscale(.85) brightness(.65)";
+  refreshIcons();
+}
+
+$("toggleCardButton").addEventListener("click", async () => {
+  if (!currentClient) return;
+  const nextActive = currentClient.active !== true;
+  const button = $("toggleCardButton");
+  button.disabled = true;
+  button.textContent = "Ukládám...";
+  setMessage("cardMsg", "");
+  try {
+    const { data, error } = await supabaseClient
+      .from("clients")
+      .update({ active: nextActive })
+      .eq("id", currentClient.id)
+      .select("active")
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error("Databáze nepotvrdila změnu. Zkontroluj oprávnění UPDATE v Supabase.");
+    currentClient.active = data.active === true;
+    renderVirtualCard();
+    toast(currentClient.active ? "Karta byla odemčena." : "Karta byla zamknuta.", "success");
+  } catch (error) {
+    console.error("Card update error:", error);
+    setMessage("cardMsg", "Stav karty se nepodařilo uložit: " + (error.message || "neznámá chyba"));
+    renderVirtualCard();
+  }
+});
+
+/* Statistics and notifications are calculated from the existing clients.history data. */
+function readHistoryEntries() {
+  return Array.isArray(currentClient?.history) ? currentClient.history : [];
+}
+
+function transactionDetails(item) {
+  const text = String(item?.text || "");
+  const amountMatch = text.match(/([0-9][0-9\s.,]*)\s*Kč/i);
+  const amount = amountMatch ? Number(amountMatch[1].replace(/\s/g,"").replace(/\./g,"").replace(",",".")) : 0;
+  const incoming = text.includes("Přijato") || text.includes("📥");
+  const outgoing = !incoming && (text.includes("Odesláno") || text.includes("QR platba") || text.includes("📤"));
+  let date = null;
+  if (item?.date) {
+    const parsed = new Date(item.date);
+    if (!Number.isNaN(parsed.getTime())) date = parsed;
+    else {
+      const match = String(item.date).match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
+      if (match) date = new Date(Number(match[3]), Number(match[2])-1, Number(match[1]));
+    }
+  }
+  return { text, amount: Number.isFinite(amount) ? amount : 0, incoming, outgoing, date };
+}
+
+function renderStatistics() {
+  if (!currentClient) return;
+  const now = new Date();
+  const entries = readHistoryEntries().map(transactionDetails);
+  const currentMonth = entries.filter(x => x.date && x.date.getMonth() === now.getMonth() && x.date.getFullYear() === now.getFullYear());
+  const income = currentMonth.filter(x => x.incoming).reduce((sum,x)=>sum+x.amount,0);
+  const expense = currentMonth.filter(x => x.outgoing).reduce((sum,x)=>sum+x.amount,0);
+  $("statsIncome").textContent = money(income);
+  $("statsExpense").textContent = money(expense);
+  $("statsCount").textContent = String(currentMonth.length);
+
+  const months = [];
+  for (let offset=5; offset>=0; offset--) {
+    const date = new Date(now.getFullYear(), now.getMonth()-offset, 1);
+    const monthEntries = entries.filter(x => x.date && x.date.getMonth() === date.getMonth() && x.date.getFullYear() === date.getFullYear());
+    months.push({ label: date.toLocaleDateString("cs-CZ",{month:"short"}).replace(".",""),
+      income: monthEntries.filter(x=>x.incoming).reduce((s,x)=>s+x.amount,0),
+      expense: monthEntries.filter(x=>x.outgoing).reduce((s,x)=>s+x.amount,0) });
+  }
+  const max = Math.max(1,...months.flatMap(x=>[x.income,x.expense]));
+  $("statsChart").replaceChildren();
+  months.forEach(month => {
+    const column = document.createElement("div"); column.className="chart-column";
+    const bars = document.createElement("div"); bars.className="chart-bars";
+    const inc = document.createElement("div"); inc.className="chart-bar"; inc.style.height=Math.max(3,month.income/max*100)+"%"; inc.title="Příjmy: "+money(month.income);
+    const exp = document.createElement("div"); exp.className="chart-bar expense"; exp.style.height=Math.max(3,month.expense/max*100)+"%"; exp.title="Výdaje: "+money(month.expense);
+    bars.append(inc,exp); const label=document.createElement("span");label.textContent=month.label;column.append(bars,label);$("statsChart").append(column);
+  });
+  const categories = $("statsCategories"); categories.replaceChildren();
+  if (!entries.length) { categories.className="empty";categories.textContent="Zatím nejsou dostupná žádná data.";return; }
+  categories.className="";
+  const totals = [{name:"Přijaté platby",icon:"arrow-down-left",amount:entries.filter(x=>x.incoming).reduce((s,x)=>s+x.amount,0)},
+    {name:"Odeslané platby",icon:"arrow-up-right",amount:entries.filter(x=>x.outgoing).reduce((s,x)=>s+x.amount,0)}];
+  totals.forEach(item=>{const row=document.createElement("div");row.className="category-row";const icon=document.createElement("i");icon.dataset.lucide=item.icon;const name=document.createElement("span");name.textContent=item.name;const amount=document.createElement("strong");amount.textContent=money(item.amount);row.append(icon,name,amount);categories.append(row);});
+  refreshIcons();
+}
+
+function renderNotifications() {
+  if (!currentClient) return;
+  const list=$("notificationList"); list.replaceChildren();
+  const entries=readHistoryEntries().slice().reverse();
+  const items=entries.slice(0,20);
+  const count=$("notificationCount");
+  const totalNotifications=items.length + (currentClient.active !== true ? 1 : 0);
+  count.textContent=String(totalNotifications);count.classList.toggle("hidden",totalNotifications===0);
+  if (!items.length) { list.className="empty";list.textContent="Zatím žádná oznámení.";return; }
+  list.className="";
+  items.forEach(item=>{
+    const details=transactionDetails(item);
+    const row=document.createElement("div");row.className="notification-item";
+    const icon=document.createElement("div");icon.className="notification-icon "+(details.incoming?"in":details.outgoing?"out":"");
+    const glyph=document.createElement("i");glyph.dataset.lucide=details.incoming?"arrow-down-left":details.outgoing?"arrow-up-right":"bell";icon.append(glyph);
+    const copy=document.createElement("div");copy.className="notification-copy";
+    const title=document.createElement("strong");title.textContent=details.text || "Pohyb na účtu";
+    const date=document.createElement("small");date.textContent=String(item.date||"");copy.append(title,date);row.append(icon,copy);list.append(row);
+  });
+  if (currentClient.active !== true) {
+    const row=document.createElement("div");row.className="notification-item";
+    const icon=document.createElement("div");icon.className="notification-icon out";const glyph=document.createElement("i");glyph.dataset.lucide="lock";icon.append(glyph);
+    const copy=document.createElement("div");copy.className="notification-copy";const title=document.createElement("strong");title.textContent="Virtuální karta je zamknutá";const date=document.createElement("small");date.textContent="Bezpečnostní upozornění";copy.append(title,date);row.append(icon,copy);list.prepend(row);
+  }
+  refreshIcons();
+}
+
 /* NAVIGATION */
 
 const pageTitles = {
@@ -1012,6 +1260,9 @@ const pageTitles = {
   send:"Odeslat platbu",
   qr:"QR platba",
   history:"Historie plateb",
+  card:"Platební karta",
+  stats:"Statistiky",
+  notifications:"Centrum oznámení",
   profile:"Můj účet"
 };
 
